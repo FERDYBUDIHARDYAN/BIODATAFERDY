@@ -1,0 +1,202 @@
+/* Reset CSS dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue-primary: #0056b3;
+    --blue-secondary: #007bff;
+    --blue-dark: #003d80;
+    --white: #ffffff;
+    --bg-right: #f8f9fa;
+    --text-color: #333;
+    --table-border: #e9ecef;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh; /* Full Screen Height */
+    overflow: hidden; /* Mencegah scroll jika layar cukup besar */
+}
+
+/* Container Utama: Membagi layar jadi 2 */
+.main-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- BAGIAN KIRI (BIRU) --- */
+.left-section {
+    width: 35%; /* Lebar 35% layar */
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-primary));
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid rgba(255,255,255,0.3);
+    object-fit: cover;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.profile-img:hover {
+    transform: scale(1.05); /* Efek Zoom saat hover */
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-weight: 300;
+    opacity: 0.9;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.contact-box {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.contact-box p {
+    margin: 10px 0;
+    font-size: 0.9rem;
+}
+
+/* Tombol di Kiri */
+.action-buttons button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-light {
+    background: var(--white);
+    color: var(--blue-primary);
+}
+
+.btn-light:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* --- BAGIAN KANAN (PUTIH) --- */
+.right-section {
+    width: 65%; /* Sisa lebar layar */
+    background-color: var(--bg-right);
+    padding: 50px;
+    overflow-y: auto; /* Scroll jika konten panjang */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.content-header h2 {
+    color: var(--blue-primary);
+    font-size: 1.8rem;
+}
+
+.divider {
+    width: 60px;
+    height: 4px;
+    background-color: var(--blue-secondary);
+    border: none;
+    margin: 10px 0 20px 0;
+    border-radius: 2px;
+}
+
+.info-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+/* Tabel Biodata */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--table-border);
+    color: var(--text-color);
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: 600;
+    width: 180px;
+    color: var(--blue-dark);
+}
+
+.mt-2 {
+    margin-top: 20px;
+}
+
+/* --- MODE GELAP (Dark Mode) --- */
+body.dark-mode {
+    --bg-right: #121212;
+    --white: #1e1e1e; /* Card menjadi gelap */
+    --text-color: #e0e0e0;
+    --blue-primary: #6ab0ff; /* Biru lebih terang agar terbaca */
+    --blue-dark: #0d1b2a;
+    --table-border: #333;
+}
+
+/* Responsif untuk HP (Layar Kecil) */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+    .left-section, .right-section {
+        width: 100%;
+        height: auto;
+    }
+    body {
+        height: auto;
+        overflow: auto;
+    }
+}
